@@ -1,10 +1,21 @@
-# Microduck Balance Board Lab
+<div align="center">
 
-Reinforcement learning experiments for balancing a 15-DOF Microduck biped on a seesaw and rola-bola balance board in MuJoCo Warp (`mjlab` + `rsl_rl`), paired with real-hardware bring-up notes for a Feetech HD-1910 replica.
+# Microduck Balance Board Lab — MuJoCo Warp RL & Hardware Bring-Up
 
-Hardware: Radxa Zero 3W (AIC8800 Wi-Fi/BT) · Feetech HD-1910 servos (`feetech-ft5`) · GameSir Nova Lite · NVIDIA RTX 5060 Ti 16 GB (Windows 11 native training).
+*Training a 15-DOF bipedal robot to balance on a seesaw and rola-bola from simulation to real hardware.*
 
-This repository stores the custom seesaw MJCF scene, RL task configuration, exported 65D-to-15D ONNX policies, media logs, and training documentation built on top of [`pollen-robotics/microduck_rl`](https://github.com/pollen-robotics/microduck_rl).
+[![SIMULATION](https://img.shields.io/badge/MUJOCO%20WARP-MJLAB%20%2B%20RSL__RL-0EA5E9?style=for-the-badge&logo=nvidia&logoColor=white)](sim/scene_seesaw.xml)
+[![HARDWARE](https://img.shields.io/badge/HARDWARE-RADXA%20ZERO%203W%20%C2%B7%20HD--1910-7C3AED?style=for-the-badge&logo=raspberrypi&logoColor=white)](#quick-start-and-hardware-notes)
+<br/>
+[![ONNX POLICIES](https://img.shields.io/badge/ONNX%20MODELS-65D%20%E2%86%92%2015D-10B981?style=for-the-badge&logo=onnx&logoColor=white)](models/)
+[![TRAINING GUIDE](https://img.shields.io/badge/TRAINING%20GUIDE-WINDOWS%20RTX%205060%20Ti-EF4444?style=for-the-badge&logo=python&logoColor=white)](docs/TRAINING_GUIDE.md)
+[![CURRICULUM PLAN](https://img.shields.io/badge/ROADMAP-L0%20%E2%86%92%20L2%20%E2%86%92%20REAL2SIM-F59E0B?style=for-the-badge)](docs/microduck_rolabola_plan.md)
+
+</div>
+
+---
+
+This repository stores the custom seesaw MJCF scene, asymmetric Actor-Critic RL task configuration, exported 65D-to-15D ONNX policies, media logs, and real-hardware bring-up documentation built on top of [`pollen-robotics/microduck_rl`](https://github.com/pollen-robotics/microduck_rl).
 
 ## Simulation gallery (L0 fixed-roller pitch seesaw)
 
