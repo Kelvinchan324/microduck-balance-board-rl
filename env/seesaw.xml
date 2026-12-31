@@ -1,0 +1,33 @@
+<mujoco model="microduck_seesaw_l0">
+    <compiler angle="radian" autolimits="true"/>
+
+    <worldbody>
+        <!-- L0 Fixed-Roller Pitch Seesaw (tilts front/back around the Y axis).
+             Geometry:
+               - Fulcrum cylinder (fixed visual roller): radius r = 0.020 m (4 cm dia),
+                 length 0.22 m along Y, centered at z = 0.020 m (top at z = 0.040 m).
+                 Collision disabled so it does not fight the hinge joint.
+               - Board: 0.22 m (X, front-back) x 0.16 m (Y, left-right) x 0.010 m (Z).
+                 Hinge pivot sits at bottom-center of the board (z = 0.040 m), so the
+                 top surface where Microduck stands is at z = 0.050 m.
+               - Mass m = 0.18 kg; box inertia I = (1/12) * m * (a^2 + b^2):
+                   Ix = (1/12)*0.18*(0.16^2 + 0.01^2) = 3.855e-4 kg*m^2
+                   Iy = (1/12)*0.18*(0.22^2 + 0.01^2) = 7.275e-4 kg*m^2
+                   Iz = (1/12)*0.18*(0.22^2 + 0.16^2) = 1.110e-3 kg*m^2
+               - At +-20 deg (+-0.349 rad), board tip drops 0.11*sin(20 deg) = 0.0376 m,
+                 just barely clearing the floor (0.040 m). -->
+        <body name="seesaw_base" pos="0 0 0">
+            <geom name="roller_visual" type="cylinder" pos="0 0 0.020"
+                  euler="1.5707963 0 0" size="0.020 0.095"
+                  rgba="0.15 0.65 0.75 1" contype="0" conaffinity="0"/>
+
+            <body name="seesaw_board" pos="0 0 0.045">
+                <joint name="seesaw_pitch" type="hinge" axis="0 1 0" pos="0 0 -0.005"
+                       range="-0.45 0.45" damping="0.08" frictionloss="0.002"/>
+                <inertial pos="0 0 0" mass="0.18" diaginertia="3.855e-4 7.275e-4 1.110e-3"/>
+                <geom name="board_geom" type="box" size="0.11 0.08 0.005"
+                      rgba="0.85 0.62 0.30 1" friction="1.0 0.01 0.001"/>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>
